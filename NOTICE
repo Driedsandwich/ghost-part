@@ -1,0 +1,12 @@
+Ghost Part
+Copyright (c) 2026 Ghost Part contributors
+
+The key registration and transaction signing flow in scripts/ adapts
+QoreChain Association's QoreSeal register-and-encrypt and QoreSign
+register-and-send examples, licensed under Apache-2.0. Ghost Part adds
+indexed accounts, public card export, strict Diana endpoints, committed
+receipt checks and score digest anchoring. The upstream license text
+accompanies this distribution in docs/LICENSE-QORECHAIN-EXAMPLES.
+
+https://github.com/qorechain/qoreseal/tree/main/examples/register-and-encrypt
+https://github.com/qorechain/qoresign/tree/main/examples/register-and-send

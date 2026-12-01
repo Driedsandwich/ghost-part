@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghost Part cover</title>
+  <style>
+    @import "@fontsource/instrument-serif/latin-400.css";
+    @import "@fontsource/instrument-serif/latin-400-italic.css";
+    @import "@fontsource-variable/dm-sans";
+    @import "../src/style.css";
+    body { height: 100vh; background: radial-gradient(ellipse at 69% 36%, #29203f 0, #151020 43%, #0b0a15 73%); }
+    .cover { position: absolute; inset: 52px; overflow: hidden; border: 1px solid #564166; border-radius: 22px; }
+    .copy { position: absolute; left: 7%; top: 25%; z-index: 1; }
+    .copy .eyebrow { font-size: 15px; letter-spacing: .27em; display: flex; align-items: center; gap: 14px; }
+    h1 { font: 400 clamp(100px, 13.3vw, 216px)/.92 var(--display); letter-spacing: -.045em; margin: 15px 0 24px; }
+    h1 em { color: var(--purple); font-weight: 400; }
+    .tagline { font-size: 22px; color: #dad0ea; }
+    .cover .ghost-art { position: absolute; top: 17%; width: 53%; right: -1%; height: 65%; }
+    .cover .ghost-staff { height: 151px; background: repeating-linear-gradient(0deg, transparent 0 16px, color-mix(in srgb, var(--voice) 32%, transparent) 16px 17px, transparent 17px 32px); }
+    .cover .lavender { top: 20%; }
+    .cover .mint { top: 56%; }
+    .cover .ghost-staff i { width: 20px; height: 13px; }
+    .cover .ghost-staff i::after { height: 43px; }
+    .cover small { position: absolute; bottom: 7%; left: 7%; font-size: 13px; color: #b8a9d2; letter-spacing: .15em; text-transform: uppercase; }
+    .cover .spark-one { top: 11%; right: 19%; font-size: 26px; }
+    .cover .spark-two { top: 76%; right: 27%; font-size: 21px; }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <div class="copy">
+      <p class="eyebrow"><span class="diamond"></span> A DUET IN CONFIDENCE</p>
+      <h1>Ghost <em>Part.</em></h1>
+      <p class="tagline">Two voices. One score. Encrypted until the reveal.</p>
+    </div>
+    <div class="ghost-art" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="ghost-staff lavender">
+        <i style="--x:19%;--y:64%;--fade:.5"></i><i style="--x:29%;--y:43%;--fade:.6"></i>
+        <i style="--x:39%;--y:35%;--fade:.7"></i><i style="--x:49%;--y:46%;--fade:.85"></i>
+        <i style="--x:59%;--y:25%;--fade:.9"></i><i style="--x:69%;--y:37%;--fade:.9"></i>
+        <i style="--x:79%;--y:57%;--fade:.75"></i><i style="--x:89%;--y:46%;--fade:.55"></i>
+      </div>
+      <div class="ghost-staff mint">
+        <i style="--x:19%;--y:69%;--fade:.46"></i><i style="--x:29%;--y:83%;--fade:.54"></i>
+        <i style="--x:39%;--y:62%;--fade:.65"></i><i style="--x:49%;--y:54%;--fade:.8"></i>
+        <i style="--x:59%;--y:68%;--fade:.9"></i><i style="--x:69%;--y:43%;--fade:.9"></i>
+        <i style="--x:79%;--y:48%;--fade:.8"></i><i style="--x:89%;--y:33%;--fade:.6"></i>
+      </div>
+      <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+    </div>
+    <small>QoreChain · Build Before Q-Day</small>
+  </div>
+</body>
+</html>

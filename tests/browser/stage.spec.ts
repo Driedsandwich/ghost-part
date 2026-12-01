@@ -1,0 +1,85 @@
+import { expect, test, type Page } from '@playwright/test'
+
+async function capture(page: Page, file: string) {
+  await page.evaluate(() => document.fonts.ready)
+  await page.screenshot({ path: `media/${file}.png`, animations: 'disabled' })
+}
+
+test('perform the demo with two isolated solos, an explicit reveal gate and the synchronized duet', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.addInitScript(() => {
+    const starts: { at: number; type: string }[] = []
+    Object.defineProperty(window, 'testStarts', { value: starts })
+    const original = OscillatorNode.prototype.start
+    OscillatorNode.prototype.start = function (at = 0) {
+      starts.push({ at, type: this.type })
+      original.call(this, at)
+    }
+  })
+  await page.goto('/')
+  await page.getByRole('heading', { name: 'Ghost Part.' }).waitFor()
+  await capture(page, 'composer')
+  const starts = () => page.evaluate(() => (window as unknown as { testStarts: { at: number; type: string }[] }).testStarts)
+  await page.getByRole('button', { name: 'Preview II' }).click()
+  await expect.poll(async () => (await starts()).length).toBe(6)
+  expect((await starts()).every(note => note.type === 'sine')).toBe(true)
+  await page.getByRole('button', { name: 'Stop playback' }).click()
+  await page.evaluate(() => { (window as unknown as { testStarts: unknown[] }).testStarts.length = 0 })
+  await page.getByLabel('Voice I step 1').selectOption('65')
+  await page.getByRole('button', { name: 'Seal both parts' }).click()
+  await expect(page.getByRole('status')).toHaveText(/Both parts sealed separately/)
+  await page.getByRole('button', { name: 'Open musician view' }).click()
+  await expect(page.getByRole('button', { name: 'Play full duet' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Decrypt my part' }).click()
+  await expect(page.getByRole('heading', { name: 'Nocturne for Two' })).toBeVisible()
+  await expect(page.getByText('F4', { exact: true })).toBeVisible()
+  await expect(page.getByText('C3', { exact: true })).toHaveCount(0)
+  await capture(page, 'musician')
+  await page.getByRole('button', { name: 'Play my part' }).click()
+  await expect.poll(async () => (await starts()).length).toBe(7)
+  expect((await starts()).every(note => note.type === 'triangle')).toBe(true)
+  await page.getByRole('button', { name: 'Stop playback' }).click()
+  await page.getByRole('button', { name: 'Reveal my part' }).click()
+  await expect(page.getByRole('button', { name: 'Play full duet' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Voice II', exact: true }).click()
+  await page.getByRole('button', { name: 'Decrypt my part' }).click()
+  await expect(page.getByText('F4', { exact: true })).toHaveCount(0)
+  await expect(page.getByText('C3', { exact: true })).toHaveCount(2)
+  await page.getByRole('button', { name: 'Play my part' }).click()
+  await expect.poll(async () => (await starts()).length).toBe(13)
+  expect((await starts()).slice(7).every(note => note.type === 'sine')).toBe(true)
+  await page.getByRole('button', { name: 'Stop playback' }).click()
+  await page.getByRole('button', { name: 'Reveal my part' }).click()
+  await expect(page.getByRole('heading', { name: 'Duet ready' })).toBeVisible()
+  await capture(page, 'duet')
+  await page.getByRole('button', { name: 'Play full duet' }).click()
+  await expect.poll(async () => (await starts()).length).toBe(26)
+  const full = (await starts()).slice(13)
+  expect(full.find(n => n.type === 'triangle')!.at).toBe(full.find(n => n.type === 'sine')!.at)
+  expect(errors).toEqual([])
+})
+
+test('capture both wrong-door refusals and the cover', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Wrong door' }).click()
+  await page.getByRole('button', { name: 'Check unregistered address' }).click()
+  await expect(page.getByRole('status').first()).toContainText('no registered ML-KEM-1024 key')
+  await page.getByRole('button', { name: 'Check ML-DSA binding' }).click()
+  await expect(page.getByRole('status').last()).toContainText('card signature does not verify')
+  await capture(page, 'wrong-door')
+  await page.goto('/media/cover.html')
+  await expect(page.getByRole('heading', { name: 'Ghost Part.' })).toBeVisible()
+  await capture(page, 'cover')
+})
+
+test('mobile composer fits the viewport and Diana keeps local unlocking behind the explicit mode switch', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: 'Offline demo' })).toHaveAttribute('aria-pressed', 'true')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
+  await page.getByRole('button', { name: 'Diana testnet' }).click()
+  await expect(page.getByLabel('Voice I address')).toBeVisible()
+  await page.getByRole('button', { name: 'Musician', exact: true }).click()
+  await expect(page.getByLabel('Your testnet mnemonic')).toBeVisible()
+})

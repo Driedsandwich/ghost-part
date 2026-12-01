@@ -1,0 +1,12 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+.env*
+*.mnemonic
+*.pem
+*.key
+*.ghostpart.json
+*.reveal.json
+*.card.json
+.media-work/
