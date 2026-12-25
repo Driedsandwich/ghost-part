@@ -1,6 +1,6 @@
 # Ghost Part
 
-Ghost Part is an eight-beat duet for two musicians. The composer seals each voice in its own QoreSeal envelope. A musician opens their envelope in the browser, plays their own part and chooses when to reveal it. The duet button unlocks after both reveals.
+Ghost Part is an eight-beat duet for two musicians. The composer seals each voice in its own QoreSeal envelope. A musician opens their envelope in the browser, plays their own part and chooses when to reveal it. The duet button unlocks after both reveals. The QoreSeal construction is pre-1.0 and awaiting external review.
 
 ![Ghost Part cover](media/cover.png)
 
@@ -30,7 +30,7 @@ The demo uses deterministic, public fixtures on the local `ghost-part-local` nam
 Use a fresh testnet-only mnemonic from your own custody. Run the setup scripts from this directory. Enter the phrase through a hidden shell prompt and supply it through the environment.
 
 ```bash
-read -rsp 'Fresh Diana testnet mnemonic: ' QORECHAIN_MNEMONIC
+printf 'Fresh Diana testnet mnemonic: '; read -rs QORECHAIN_MNEMONIC
 printf '\n'
 export QORECHAIN_MNEMONIC
 node scripts/setup-accounts.mjs --addresses
@@ -61,7 +61,7 @@ Each musician opens their own trusted loopback build using `npm run build` and `
 
 **Reveal my part** downloads plaintext notes and their commitment opening. Exchange these two reveal files when both performers are ready, then import the other musician’s reveal in each browser. Both verified reveals enable synchronized duet playback.
 
-The hosted Pages build handles offline performances and live composition. Real mnemonic entry is available on the local loopback build. The mnemonic and derived keys are used transiently for unlocking. Keep testnet-only phrases private and enter them only in a copy you trust. [Threat model](docs/THREAT_MODEL.md)
+The hosted Pages build (https://driedsandwich.github.io/ghost-part/) handles offline performances and live composition. Real mnemonic entry is available on the local loopback build. The mnemonic and derived keys are used transiently for unlocking. Keep testnet-only phrases private and enter them only in a copy you trust. [Threat model](docs/THREAT_MODEL.md)
 
 ## Build and capture
 
@@ -74,9 +74,9 @@ npm run test:browser
 
 The production build is `dist/` and uses relative paths for a GitHub Pages project site. Enable **Settings → Pages → GitHub Actions** when you publish this directory as the repository root. The included workflow builds and deploys from `main`. Playwright captures the four main states and the 1600×900 cover in `media/`. The cover typography and staff art are HTML and CSS. [Cover source](media/cover.html) · [Build verification](docs/VERIFICATION.md)
 
-## Submission evidence
+## Diana evidence
 
-The live addresses and transaction hashes are produced when the owner runs the scripts. Add all three printed Diana addresses to the project page and include the ML-DSA enrollment hashes, the `MsgRegisterKEMKey` hashes and the composer’s anchor hash in the public evidence. The offline screenshots and video show the sample experience. [81-second demo video](media/ghost-part-demo.mp4) · [Video script](docs/VIDEO_SCRIPT.md) · [Builder verification FAQ](https://build.qorechain.io/faq)
+This repository does not include live Diana addresses or transaction hashes. The scripts print them when you run the Diana flow above; the table below lists what each account produces. The offline screenshots and video show the sample experience. [81-second demo video](media/ghost-part-demo.mp4) · [Video script](docs/VIDEO_SCRIPT.md) · [Builder verification FAQ](https://build.qorechain.io/faq)
 
 | Account index | Project role | Diana evidence |
 | --- | --- | --- |
